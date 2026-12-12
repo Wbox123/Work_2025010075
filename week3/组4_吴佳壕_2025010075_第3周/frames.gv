@@ -1,0 +1,11 @@
+digraph G {
+"base_link" -> "laser"[label=" Broadcaster: /laser_tf\nAverage rate: 10000.0\nBuffer length: 0.0\nMost recent transform: 0.0\nOldest transform: 0.0\n"];
+"odom" -> "base_link"[label=" Broadcaster: /pose_to_tf\nAverage rate: 62.705\nBuffer length: 4.992\nMost recent transform: 1797041621.841\nOldest transform: 1797041616.85\n"];
+"camera_link" -> "camera_optical_frame"[label=" Broadcaster: /camera_optical_tf\nAverage rate: 10000.0\nBuffer length: 0.0\nMost recent transform: 0.0\nOldest transform: 0.0\n"];
+"base_link" -> "camera_link"[label=" Broadcaster: /camera_tf\nAverage rate: 10000.0\nBuffer length: 0.0\nMost recent transform: 0.0\nOldest transform: 0.0\n"];
+"base_link" -> "imu_link"[label=" Broadcaster: /imu_tf\nAverage rate: 10000.0\nBuffer length: 0.0\nMost recent transform: 0.0\nOldest transform: 0.0\n"];
+edge [style=invis];
+ subgraph cluster_legend { style=bold; color=black; label ="view_frames Result";
+"Recorded at time: 1797041621.8534415"[ shape=plaintext ] ;
+}->"odom";
+}

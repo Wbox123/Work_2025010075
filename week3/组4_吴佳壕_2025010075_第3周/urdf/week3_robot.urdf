@@ -1,0 +1,202 @@
+<?xml version="1.0"?>
+<robot name="week3_robot">
+
+  <!-- Chassis -->
+  <link name="base_link">
+    <visual>
+      <geometry>
+        <box size="0.50 0.30 0.15"/>
+      </geometry>
+      <material name="blue">
+        <color rgba="0.1 0.3 0.8 1"/>
+      </material>
+    </visual>
+
+    <collision>
+      <geometry>
+        <box size="0.50 0.30 0.15"/>
+      </geometry>
+    </collision>
+
+    <inertial>
+      <mass value="5.0"/>
+      <inertia ixx="0.046875" ixy="0" ixz="0"
+               iyy="0.113542" iyz="0"
+               izz="0.141667"/>
+    </inertial>
+  </link>
+
+  <!-- Front left wheel -->
+  <link name="front_left_wheel">
+    <visual>
+      <origin rpy="1.57079632679 0 0"/>
+      <geometry>
+        <cylinder radius="0.08" length="0.05"/>
+      </geometry>
+    </visual>
+    <collision>
+      <origin rpy="1.57079632679 0 0"/>
+      <geometry>
+        <cylinder radius="0.08" length="0.05"/>
+      </geometry>
+    </collision>
+    <inertial>
+      <mass value="0.5"/>
+      <inertia ixx="0.000904" ixy="0" ixz="0"
+               iyy="0.0016" iyz="0"
+               izz="0.000904"/>
+    </inertial>
+  </link>
+
+  <!-- Front right wheel -->
+  <link name="front_right_wheel">
+    <visual>
+      <origin rpy="1.57079632679 0 0"/>
+      <geometry>
+        <cylinder radius="0.08" length="0.05"/>
+      </geometry>
+    </visual>
+    <collision>
+      <origin rpy="1.57079632679 0 0"/>
+      <geometry>
+        <cylinder radius="0.08" length="0.05"/>
+      </geometry>
+    </collision>
+    <inertial>
+      <mass value="0.5"/>
+      <inertia ixx="0.000904" ixy="0" ixz="0"
+               iyy="0.0016" iyz="0"
+               izz="0.000904"/>
+    </inertial>
+  </link>
+
+  <!-- Rear left wheel -->
+  <link name="rear_left_wheel">
+    <visual>
+      <origin rpy="1.57079632679 0 0"/>
+      <geometry>
+        <cylinder radius="0.08" length="0.05"/>
+      </geometry>
+    </visual>
+    <collision>
+      <origin rpy="1.57079632679 0 0"/>
+      <geometry>
+        <cylinder radius="0.08" length="0.05"/>
+      </geometry>
+    </collision>
+    <inertial>
+      <mass value="0.5"/>
+      <inertia ixx="0.000904" ixy="0" ixz="0"
+               iyy="0.0016" iyz="0"
+               izz="0.000904"/>
+    </inertial>
+  </link>
+
+  <!-- Rear right wheel -->
+  <link name="rear_right_wheel">
+    <visual>
+      <origin rpy="1.57079632679 0 0"/>
+      <geometry>
+        <cylinder radius="0.08" length="0.05"/>
+      </geometry>
+    </visual>
+    <collision>
+      <origin rpy="1.57079632679 0 0"/>
+      <geometry>
+        <cylinder radius="0.08" length="0.05"/>
+      </geometry>
+    </collision>
+    <inertial>
+      <mass value="0.5"/>
+      <inertia ixx="0.000904" ixy="0" ixz="0"
+               iyy="0.0016" iyz="0"
+               izz="0.000904"/>
+    </inertial>
+  </link>
+
+  <!-- Four wheel joints -->
+  <joint name="front_left_joint" type="continuous">
+    <parent link="base_link"/>
+    <child link="front_left_wheel"/>
+    <origin xyz="0.17 0.18 -0.05"/>
+    <axis xyz="0 1 0"/>
+  </joint>
+
+  <joint name="front_right_joint" type="continuous">
+    <parent link="base_link"/>
+    <child link="front_right_wheel"/>
+    <origin xyz="0.17 -0.18 -0.05"/>
+    <axis xyz="0 1 0"/>
+  </joint>
+
+  <joint name="rear_left_joint" type="continuous">
+    <parent link="base_link"/>
+    <child link="rear_left_wheel"/>
+    <origin xyz="-0.17 0.18 -0.05"/>
+    <axis xyz="0 1 0"/>
+  </joint>
+
+  <joint name="rear_right_joint" type="continuous">
+    <parent link="base_link"/>
+    <child link="rear_right_wheel"/>
+    <origin xyz="-0.17 -0.18 -0.05"/>
+    <axis xyz="0 1 0"/>
+  </joint>
+
+  <!-- Gazebo materials and wheel friction -->
+  <gazebo reference="base_link">
+    <material>Gazebo/Blue</material>
+  </gazebo>
+
+  <gazebo reference="front_left_wheel">
+    <material>Gazebo/Black</material>
+    <mu1>1.0</mu1>
+    <mu2>0.5</mu2>
+  </gazebo>
+
+  <gazebo reference="front_right_wheel">
+    <material>Gazebo/Black</material>
+    <mu1>1.0</mu1>
+    <mu2>0.5</mu2>
+  </gazebo>
+
+  <gazebo reference="rear_left_wheel">
+    <material>Gazebo/Black</material>
+    <mu1>1.0</mu1>
+    <mu2>0.5</mu2>
+  </gazebo>
+
+  <gazebo reference="rear_right_wheel">
+    <material>Gazebo/Black</material>
+    <mu1>1.0</mu1>
+    <mu2>0.5</mu2>
+  </gazebo>
+
+  <!-- Four-wheel skid steer drive -->
+  <gazebo>
+    <plugin name="skid_steer_drive"
+            filename="libgazebo_ros_skid_steer_drive.so">
+
+      <robotNamespace>/</robotNamespace>
+      <updateRate>50.0</updateRate>
+
+      <leftFrontJoint>front_left_joint</leftFrontJoint>
+      <rightFrontJoint>front_right_joint</rightFrontJoint>
+      <leftRearJoint>rear_left_joint</leftRearJoint>
+      <rightRearJoint>rear_right_joint</rightRearJoint>
+
+      <wheelSeparation>0.36</wheelSeparation>
+      <wheelDiameter>0.16</wheelDiameter>
+      <torque>5.0</torque>
+
+      <commandTopic>/cmd_vel</commandTopic>
+      <odometryTopic>/odom</odometryTopic>
+      <odometryFrame>odom</odometryFrame>
+      <robotBaseFrame>base_link</robotBaseFrame>
+
+      <broadcastTF>true</broadcastTF>
+
+    </plugin>
+  </gazebo>
+
+</robot>
